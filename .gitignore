@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+
+# Build
+web/.svelte-kit/
+web/build/
+web/.vercel/
+mobile/build/
+mobile/.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+*.apk
+*.aab
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+web/.env
+web/.env.*
+!web/.env.example
+mobile/.env
+**/google-services.json
+**/key.properties
+**/*.jks
+**/*.keystore
+
+# OS / misc
+.DS_Store
+Thumbs.db
+*.log
+_extract_*.py
+_pdf_extract.txt
+__pycache__/
+.claude/
