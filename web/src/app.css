@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+:root {
+	--color-ink: #0f1c2e;
+	--color-steel: #1e3a5f;
+	--color-accent: #e85d04;
+	--color-sand: #f4efe6;
+	--color-asignada: #2563eb;
+	--color-ensito: #ea580c;
+	--color-completada: #16a34a;
+	--color-cancelada: #64748b;
+	color-scheme: light;
+}
+
+html,
+body {
+	min-height: 100%;
+	background:
+		radial-gradient(circle at 12% 8%, rgba(232, 93, 4, 0.12), transparent 40%),
+		radial-gradient(circle at 88% 0%, rgba(30, 58, 95, 0.14), transparent 42%),
+		linear-gradient(180deg, #f7f3ec 0%, #ebe4d8 100%);
+	color: var(--color-ink);
+	font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+	margin: 0;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.2rem 0.55rem;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	color: white;
+}
+
+.badge-asignada {
+	background: var(--color-asignada);
+}
+.badge-ensito {
+	background: var(--color-ensito);
+}
+.badge-completada {
+	background: var(--color-completada);
+}
+.badge-cancelada {
+	background: var(--color-cancelada);
+}
+
+.leaflet-container {
+	width: 100%;
+	height: 100%;
+	z-index: 0;
+	border-radius: 0.75rem;
+}
