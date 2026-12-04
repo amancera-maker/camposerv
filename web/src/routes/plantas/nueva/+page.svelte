@@ -9,7 +9,9 @@
 	let direccion = $state('');
 	let lat = $state(28.6353);
 	let lng = $state(-106.0889);
+	let geocerca = $state(150);
 	let ubicando = $state(false);
+	let buscandoDomicilio = $state(false);
 	let geoMsg = $state('');
 	let error = $state('');
 	let saving = $state(false);
@@ -52,7 +54,7 @@
 				direccion,
 				latitud: lat,
 				longitud: lng,
-				geocerca_metros: 150,
+				geocerca_metros: geocerca,
 				created_by: user?.id ?? null
 			})
 			.select('id')
@@ -64,6 +66,25 @@
 			return;
 		}
 		goto(`/plantas/${data.id}`);
+	}
+
+	async function autocompletarDomicilioDesdePin(nuevaLat: number, nuevaLng: number) {
+		buscandoDomicilio = true;
+		geoMsg = '';
+		try {
+			const res = await fetch(`/api/reverse-geocode?lat=${nuevaLat}&lng=${nuevaLng}`);
+			const data = await res.json();
+			if (data.display_name) {
+				direccion = data.display_name;
+				geoMsg = 'Domicilio actualizado desde el pin del mapa.';
+			} else {
+				geoMsg = 'No se pudo obtener un domicilio para ese punto.';
+			}
+		} catch {
+			geoMsg = 'No se pudo completar el domicilio desde el pin.';
+		} finally {
+			buscandoDomicilio = false;
+		}
 	}
 </script>
 
@@ -114,6 +135,21 @@
 				<input type="number" step="any" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" bind:value={lng} required />
 			</label>
 		</div>
+		<label class="block text-sm font-medium"
+			>Geocerca (metros)
+			<input
+				type="number"
+				min="30"
+				max="5000"
+				step="10"
+				class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+				bind:value={geocerca}
+				required
+			/>
+		</label>
+		<p class="text-xs text-slate-500">
+			Mueve el pin en el mapa para actualizar coordenadas y llenar el domicilio automáticamente.
+		</p>
 		{#if error}
 			<p class="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
 		{/if}
@@ -130,13 +166,17 @@
 		<MapaPlanta
 			{lat}
 			{lng}
-			radioMetros={150}
+			radioMetros={geocerca}
 			height="420px"
 			draggable={true}
-			onMove={(la, ln) => {
+			onMove={async (la, ln) => {
 				lat = la;
 				lng = ln;
+				await autocompletarDomicilioDesdePin(la, ln);
 			}}
 		/>
+		{#if buscandoDomicilio}
+			<p class="mt-2 text-xs text-slate-500">Buscando domicilio del pin…</p>
+		{/if}
 	</div>
 </form>
